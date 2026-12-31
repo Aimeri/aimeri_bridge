@@ -1,0 +1,23 @@
+AimeriBridge = AimeriBridge or {}
+AimeriBridge.ServerAdapters = AimeriBridge.ServerAdapters or {}
+AimeriBridge.ServerAdapters.qbox = {
+    GetPlayer = function(source) return exports.qbx_core:GetPlayer(source) end,
+    GetPlayerByCitizenId = function(citizenid) return exports.qbx_core:GetPlayerByCitizenId(citizenid) end,
+    GetOfflinePlayer = function(citizenid) return exports.qbx_core:GetOfflinePlayer(citizenid) end,
+    GetPlayers = function() return exports.qbx_core:GetQBPlayers() end,
+    GetJobs = function() return exports.qbx_core:GetJobs() end,
+    GetGangs = function() return exports.qbx_core:GetGangs() end,
+    GetGroups = function(source) return exports.qbx_core:GetGroups(source) end,
+    SetJob = function(identifier, job, grade) return exports.qbx_core:SetJob(identifier, job, grade) end,
+    SetGang = function(identifier, gang, grade) return exports.qbx_core:SetGang(identifier, gang, grade) end,
+    SetDuty = function(identifier, duty) return exports.qbx_core:SetJobDuty(identifier, duty) end,
+    GetMoney = function(identifier, account) return exports.qbx_core:GetMoney(identifier, account) end,
+    AddMoney = function(identifier, account, amount, reason) return exports.qbx_core:AddMoney(identifier, account, amount, reason) end,
+    RemoveMoney = function(identifier, account, amount, reason) return exports.qbx_core:RemoveMoney(identifier, account, amount, reason) end,
+    SetMoney = function(identifier, account, amount, reason) return exports.qbx_core:SetMoney(identifier, account, amount, reason) end,
+    GetMetadata = function(identifier, key) return exports.qbx_core:GetMetadata(identifier, key) end,
+    SetMetadata = function(identifier, key, value) exports.qbx_core:SetMetadata(identifier, key, value); return true end,
+    SetPlayerData = function(identifier, key, value) return exports.qbx_core:SetPlayerData(identifier, key, value) end,
+    HasPermission = function(source, permission) return IsPlayerAceAllowed(source, permission) end,
+    Notify = function(source, message, kind, duration) exports.qbx_core:Notify(source, message, kind or 'inform', duration) end
+}
